@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета пользователя</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #3498db;
+        }
+
+            .form-section h3 {
+                color: #2c3e50;
+                margin-bottom: 20px;
+                font-size: 1.3rem;
+            }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-submit:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+        .radio-group, .checkbox-group {
+            padding: 10px 0;
+        }
+
+        .form-check-label {
+            margin-left: 8px;
+            color: #555;
+        }
+
+        .success-card {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .field-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .field-value {
+            color: #27ae60;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="form-container">
+            <h1 class="page-title">📝 Анкета пользователя сайта</h1>
+
+            {% if form %}
+            <!-- Форма для заполнения -->
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Личная информация -->
+                <div class="form-section">
+                    <h3>👤 Личная информация</h3>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="field-label">{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="alert alert-danger mt-2">
+                                {{ form.name.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="field-label">{{ form.city.label }}</label>
+                            {{ form.city }}
+                            {% if form.city.errors %}
+                            <div class="alert alert-danger mt-2">
+                                {{ form.city.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="field-label">{{ form.job.label }}</label>
+                            {{ form.job }}
+                            {% if form.job.errors %}
+                            <div class="alert alert-danger mt-2">
+                                {{ form.job.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Демографическая информация -->
+                <div class="form-section">
+                    <h3>👥 Демографическая информация</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="field-label">{{ form.gender.label }}</label>
+                            <div class="radio-group">
+                                {% for radio in form.gender %}
+                                <div class="form-check">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">
+                                        {{ radio.choice_label }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="field-label">{{ form.internet.label }}</label>
+                            {{ form.internet }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Контактная информация -->
+                <div class="form-section">
+                    <h3>📧 Контактная информация</h3>
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label class="field-label">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="alert alert-danger mt-2">
+                                {{ form.email.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="field-label">Уведомления</label>
+                            <div class="checkbox-group mt-2">
+                                <div class="form-check">
+                                    {{ form.notice }}
+                                    <label class="form-check-label" for="{{ form.notice.id_for_label }}">
+                                        {{ form.notice.label }}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительная информация -->
+                <div class="form-section">
+                    <h3>📄 Дополнительная информация</h3>
+                    <div class="mb-3">
+                        <label class="field-label">{{ form.message.label }}</label>
+                        {{ form.message }}
+                    </div>
+                </div>
+
+                <!-- Кнопка отправки -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-submit text-white">
+                        📤 Отправить анкету
+                    </button>
+                </div>
+            </form>
+
+            {% else %}
+            <!-- Результаты после отправки -->
+            <div class="success-card">
+                <div class="text-center mb-4">
+                    <h2 style="color: #155724;">✅ Спасибо за заполнение анкеты!</h2>
+                    <p class="text-muted">Ваши данные успешно получены</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="field-label">Имя:</div>
+                        <div class="field-value">{{ data.name }}</div>
+
+                        <div class="field-label">Город:</div>
+                        <div class="field-value">{{ data.city }}</div>
+
+                        <div class="field-label">Специальность:</div>
+                        <div class="field-value">{{ data.job }}</div>
+
+                        <div class="field-label">Пол:</div>
+                        <div class="field-value">{{ data.gender }}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="field-label">Использование интернета:</div>
+                        <div class="field-value">{{ data.internet }}</div>
+
+                        <div class="field-label">E-mail:</div>
+                        <div class="field-value">{{ data.email }}</div>
+
+                        <div class="field-label">Получать новости:</div>
+                        <div class="field-value">{{ data.notice }}</div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="field-label">Резюме:</div>
+                    <div class="field-value" style="min-height: 80px;">{{ data.message }}</div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="/" class="btn btn-outline-primary">🏠 Вернуться на главную</a>
+                    <a href="{% url 'anketa' %}" class="btn btn-primary">📝 Заполнить новую анкету</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="display-1 text-success mb-4">✅</div>
+    <h1 class="display-4 text-success">Спасибо за ваш отзыв!</h1>
+    <p class="lead">Мы ценим ваше мнение и обязательно учтем все ваши пожелания.</p>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">📋 Ваш отзыв принят</h4>
+                </div>
+                <div class="card-body text-start">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="30%">Имя:</th>
+                            <td>{{ form_data.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email:</th>
+                            <td>{{ form_data.email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Общая оценка:</th>
+                            <td>{{ form_data.rating }}</td>
+                        </tr>
+                        <tr>
+                            <th>Понравилось:</th>
+                            <td>{{ form_data.liked_features }}</td>
+                        </tr>
+                        <tr>
+                            <th>Узнали о сайте:</th>
+                            <td>{{ form_data.discovery }}</td>
+                        </tr>
+                        <tr>
+                            <th>Пожелания:</th>
+                            <td>{{ form_data.suggestions }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'home' %}" class="btn btn-primary btn-lg me-3">
+            🏠 На главную
+        </a>
+        <a href="{% url 'feedback' %}" class="btn btn-outline-primary btn-lg">
+            💬 Оставить еще один отзыв
+        </a>
+    </div>
+</div>
+{% endblock %}

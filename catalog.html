@@ -1,0 +1,29 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>Каталог товаров</h2>
+<p>Здесь будет отображаться каталог строительных материалов и инструментов.</p>
+
+<div class="row">
+    <div class="col-md-3">
+        <h4>Категории товаров</h4>
+        <div class="list-group">
+            <a href="#" class="list-group-item active">Все товары</a>
+            <a href="#" class="list-group-item">Ручные инструменты</a>
+            <a href="#" class="list-group-item">Электроинструменты</a>
+            <a href="#" class="list-group-item">Отделочные материалы</a>
+            <a href="#" class="list-group-item">Сантехника</a>
+            <a href="#" class="list-group-item">Электрика</a>
+            <a href="#" class="list-group-item">Крепеж</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h4>Строительные материалы</h4>
+        <p>В данном разделе представлены все доступные товары для строительства и ремонта.</p>
+
+        <div class="alert alert-info">
+            <strong>Внимание!</strong> Каталог находится в стадии наполнения. Скоро здесь появятся все наши товары!
+        </div>
+    </div>
+</div>
+{% endblock %}

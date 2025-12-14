@@ -1,0 +1,93 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1>🔗 Полезные строительные ресурсы</h1>
+
+    <div class="highlight">
+        <p>Подборка полезных сайтов и ресурсов для строителей и домашних мастеров</p>
+    </div>
+
+    <h2>🌐 Строительные порталы</h2>
+
+    <div class="info-box">
+        <h3><a href="https://www.stroyka.ru" target="_blank">Stroyka.ru</a></h3>
+        <p>Крупнейший строительный портал с каталогом материалов, форумом и статьями по ремонту.</p>
+    </div>
+
+    <div class="info-box">
+        <h3><a href="https://www.remontnik.ru" target="_blank">Remontnik.ru</a></h3>
+        <p>Портал о ремонте и дизайне с практическими советами и видеоуроками.</p>
+    </div>
+
+    <div class="info-box">
+        <h3><a href="https://www.forumhouse.ru" target="_blank">ForumHouse</a></h3>
+        <p>Известный форум о строительстве и загородной жизни с реальными проектами и отзывами.</p>
+    </div>
+
+    <h2>📚 Обучающие ресурсы</h2>
+
+    <ol>
+        <li>
+            <strong><a href="https://www.youtube.com/user/StroykaTV" target="_blank">StroykaTV на YouTube</a></strong><br>
+            Канал с видеоуроками по строительству и ремонту от профессионалов.
+        </li>
+        <li>
+            <strong><a href="https://www.calc.ru/stroitelnye-kalkulyatory" target="_blank">Строительные калькуляторы</a></strong><br>
+            Онлайн-калькуляторы для расчета материалов, площадей и стоимости работ.
+        </li>
+        <li>
+            <strong><a href="https://www.gost.ru" target="_blank">ГОСТы и СНиПы</a></strong><br>
+            Официальный сайт с строительными нормативами и стандартами.
+        </li>
+    </ol>
+
+    <h2>🛠️ Производители инструментов</h2>
+
+    <table class="table">
+        <tr>
+            <th>Бренд</th>
+            <th>Сайт</th>
+            <th>Специализация</th>
+        </tr>
+        <tr>
+            <td>Bosch</td>
+            <td><a href="https://www.bosch.ru" target="_blank">bosch.ru</a></td>
+            <td>Электроинструменты</td>
+        </tr>
+        <tr>
+            <td>Makita</td>
+            <td><a href="https://www.makita.ru" target="_blank">makita.ru</a></td>
+            <td>Профессиональный инструмент</td>
+        </tr>
+        <tr>
+            <td>Knauf</td>
+            <td><a href="https://www.knauf.ru" target="_blank">knauf.ru</a></td>
+            <td>Отделочные материалы</td>
+        </tr>
+        <tr>
+            <td>Ceresit</td>
+            <td><a href="https://www.ceresit.ru" target="_blank">ceresit.ru</a></td>
+            <td>Строительная химия</td>
+        </tr>
+    </table>
+
+    <h2>📖 Полезные статьи</h2>
+    <ul>
+        <li><a href="{% url 'blog' %}">📝 Наш блог</a> - статьи от наших специалистов</li>
+        <li><a href="{% url 'video' %}">🎥 Видео материалы</a> - обучающие видео</li>
+        <li><a href="{% url 'catalog' %}">📦 Каталог товаров</a> - весь наш ассортимент</li>
+    </ul>
+
+    <div class="nav-links">
+        <a href="{% url 'about' %}" class="btn">🏢 О компании</a>
+        <a href="{% url 'home' %}" class="btn">🏠 На главную</a>
+        <a href="{% url 'catalog' %}" class="btn">📦 Каталог</a>
+    </div>
+
+    <div class="info-box">
+        <p><strong>Примечание:</strong> Все ссылки открываются в новом окне для вашего удобства.</p>
+    </div>
+</div>
+{% endblock %}

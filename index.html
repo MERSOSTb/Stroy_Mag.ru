@@ -1,0 +1,49 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="jumbotron">
+    <!-- УДАЛИТЬ этот заголовок, так как он теперь в layout -->
+    <!-- <h1>СтройМаг</h1> -->
+    <p class="lead">Добро пожаловать в крупнейший интернет-магазин строительных материалов и инструментов!</p>
+    <p><a href="{% url 'catalog' %}" class="btn btn-primary btn-large">Перейти в каталог &raquo;</a></p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>Широкий ассортимент</h2>
+        <p>Более 10,000 товаров для строительства, ремонта и отделки. От гвоздей до строительной техники.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Выгодные цены</h2>
+        <p>Прямые поставки от производителей позволяют предлагать лучшие цены на рынке.</p>
+    </div>
+    <div class="col-md-4">
+        <h2>Быстрая доставка</h2>
+        <p>Доставляем заказы в день оформления по Пскову и области. Самовывоз со склада.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h3>Популярные категории</h3>
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <div style="font-size: 48px;">🔨</div>
+                <h4>Инструменты</h4>
+            </div>
+            <div class="col-md-3 text-center">
+                <div style="font-size: 48px;">🎨</div>
+                <h4>Отделочные материалы</h4>
+            </div>
+            <div class="col-md-3 text-center">
+                <div style="font-size: 48px;">💡</div>
+                <h4>Электрика</h4>
+            </div>
+            <div class="col-md-3 text-center">
+                <div style="font-size: 48px;">🚰</div>
+                <h4>Сантехника</h4>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

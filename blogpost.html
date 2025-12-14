@@ -1,0 +1,65 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<h2> {{ post_1.title }} </h2>
+<p><em>Опубликовано: {{ post_1.posted }}</em></p>
+
+<!-- ДОБАВЛЕНО: Вывод изображения статьи -->
+{% if post_1.image and post_1.image.url != '/media/temp.jpg' %}
+<div class="text-center mb-4">
+    <img src="{{ post_1.image.url }}" alt="Картинка статьи блога" class="img-fluid rounded" style="max-height: 400px; width: auto;" />
+</div>
+{% endif %}
+
+<p> {{ post_1.content|linebreaksbr }} </p>      {# вывод текста по абзацам#}
+
+<hr />
+
+<!-- Форма добавления комментария -->
+{% if user.is_authenticated %}
+<h3>Добавить комментарий</h3>
+<form method="POST">
+    {% csrf_token %} {# защита от атак CSRF#}
+    <div>
+        {{ form.as_p }}
+        <button type="submit" class="save btn btn-default btn-primary">Отправить комментарий</button>
+    </div>
+</form>
+{% else %}
+<h5> Для добавления своего комментария, пожалуйста, авторизуйтесь </h5>
+<p>
+    <a href="{% url 'login' %}" class="btn btn-primary">Войти</a> или
+    <a href="{% url 'register' %}" class="btn btn-secondary">Зарегистрироваться</a>
+</p>
+{% endif %}
+
+<!-- Вывод всех комментариев -->
+<h4>Комментарии ({{ comments.count }}):</h4>
+{% for comment in comments %}
+<hr />
+<div class="comment">
+    <h6> {{ comment.author }} </h6>
+    <small class="text-muted">{{ comment.date }}</small>
+    <p> {{ comment.text|linebreaksbr }} </p>
+</div>
+{% empty %}
+<p>Пока нет комментариев. Будьте первым!</p>
+{% endfor %}
+
+<p><a href="{% url 'blog' %}" class="btn btn-secondary">Назад к списку статей</a></p>
+
+<style>
+    .img-fluid {
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        border: 1px solid #ddd;
+    }
+
+    .comment {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}

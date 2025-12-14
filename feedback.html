@@ -1,0 +1,154 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<h2>💬 Обратная связь</h2>
+<p class="lead">Поделитесь вашим мнением о нашем магазине. Ваш отзыв поможет нам стать лучше!</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Общая информация -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📝 Общая информация</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-group mb-3">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                        <div class="text-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group mb-3">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <div class="text-danger">{{ form.email.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Оценка сайта -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">⭐ Оценка сайта</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-group mb-3">
+                        {{ form.rating.label_tag }}
+                        <div class="mt-2">
+                            {% for choice in form.rating %}
+                            <div class="form-check form-check-inline">
+                                {{ choice.tag }}
+                                <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                    {{ choice.choice_label }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        {{ form.liked_features.label_tag }}
+                        <div class="mt-2">
+                            {% for choice in form.liked_features %}
+                            <div class="form-check">
+                                {{ choice.tag }}
+                                <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                    {{ choice.choice_label }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Дополнительная информация -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📊 Дополнительная информация</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-group mb-3">
+                        {{ form.discovery.label_tag }}
+                        {{ form.discovery }}
+                    </div>
+
+                    <div class="form-group mb-3">
+                        {{ form.suggestions.label_tag }}
+                        {{ form.suggestions }}
+                        {% if form.suggestions.errors %}
+                        <div class="text-danger">{{ form.suggestions.errors }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Нам важно знать, что мы можем улучшить</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Согласие -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        {{ form.agree }}
+                        <label class="form-check-label" for="{{ form.agree.id_for_label }}">
+                            {{ form.agree.label }}
+                        </label>
+                        {% if form.agree.errors %}
+                        <div class="text-danger">{{ form.agree.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="form-group">
+                <button type="submit" class="btn btn-success btn-lg">
+                    📤 Отправить отзыв
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-secondary btn-lg">
+                    ↩️ На главную
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5>💡 Почему ваш отзыв важен?</h5>
+                <ul class="small">
+                    <li>Помогает улучшить сервис</li>
+                    <li>Влияет на ассортимент товаров</li>
+                    <li>Позволяет исправить ошибки</li>
+                    <li>Делает сайт удобнее для всех</li>
+                </ul>
+                <hr>
+                <p class="small text-muted mb-0">
+                    <strong>Конфиденциальность:</strong> Все данные обрабатываются анонимно и используются только для улучшения сервиса.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-check {
+        margin-bottom: 0.5rem;
+    }
+
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+    }
+</style>
+{% endblock %}

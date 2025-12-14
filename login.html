@@ -1,0 +1,77 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🔑 Вход в систему</h4>
+            </div>
+            <div class="card-body">
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    ❌ Неправильное имя пользователя или пароль. Пожалуйста, попробуйте снова.
+                </div>
+                {% endif %}
+
+                {% if next %}
+                {% if user.is_authenticated %}
+                <div class="alert alert-warning">
+                    ⚠️ У вашего аккаунта нет доступа к этой странице.
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    🔒 Пожалуйста, войдите в систему чтобы увидеть эту страницу.
+                </div>
+                {% endif %}
+                {% endif %}
+
+                <form method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+
+                    <div class="form-group mb-3">
+                        <label for="id_username" class="form-label">👤 Имя пользователя:</label>
+                        <input type="text" name="username" id="id_username" class="form-control" required>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="id_password" class="form-label">🔒 Пароль:</label>
+                        <input type="password" name="password" id="id_password" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            🚀 Войти
+                        </button>
+                        <input type="hidden" name="next" value="{{ next }}">
+                    </div>
+                </form>
+
+                <hr>
+                <div class="text-center">
+                    <p class="mb-2">Еще нет аккаунта?</p>
+                    <a href="{% url 'register' %}" class="btn btn-outline-primary btn-sm">
+                        📝 Зарегистрироваться
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 8px;
+        display: block;
+    }
+</style>
+{% endblock %}
